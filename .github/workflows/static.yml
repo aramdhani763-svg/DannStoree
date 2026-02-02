@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DannStoree - Top Up Game</title>
+  <meta name="description" content="DannStoree - Top Up Game cepat, aman, murah. Order langsung via WhatsApp." />
+  <style>
+    :root{
+      --bg:#f6f7fb;
+      --card:#ffffff;
+      --text:#111827;
+      --muted:#6b7280;
+      --primary:#2563eb;
+      --primary2:#1d4ed8;
+      --ring: rgba(37,99,235,.25);
+      --border:#e5e7eb;
+      --shadow: 0 10px 25px rgba(0,0,0,.08);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background: radial-gradient(900px 500px at 20% 0%, rgba(37,99,235,.10), transparent 60%),
+                  radial-gradient(900px 500px at 80% 10%, rgba(16,185,129,.10), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:1100px;margin:0 auto;padding:20px}
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:14px 16px;border:1px solid var(--border);
+      background:rgba(255,255,255,.7);
+      backdrop-filter: blur(10px);
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.05);
+      position: sticky; top: 12px; z-index: 50;
+    }
+    .brand{display:flex;gap:10px;align-items:center;font-weight:800}
+    .logo{
+      width:38px;height:38px;border-radius:12px;
+      background: linear-gradient(135deg, var(--primary), #22c55e);
+      box-shadow: 0 10px 18px rgba(37,99,235,.25);
+    }
+    .navlinks{display:flex;gap:14px;align-items:center}
+    .navlinks a{
+      padding:10px 12px;border-radius:999px;color:var(--muted);
+      border:1px solid transparent;
+    }
+    .navlinks a:hover{color:var(--text);border-color:var(--border);background:#fff}
+    .cta{
+      padding:10px 14px;border-radius:999px;
+      background:var(--primary); color:#fff; font-weight:700;
+      border:1px solid rgba(255,255,255,.35);
+      box-shadow: 0 10px 18px rgba(37,99,235,.22);
+    }
+    .cta:hover{background:var(--primary2)}
+    .hero{
+      margin-top:22px;
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    .card{
+      background: rgba(255,255,255,.75);
+      backdrop-filter: blur(10px);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:18px;
+    }
+    .headline{
+      font-size: clamp(26px, 3.2vw, 44px);
+      line-height: 1.05;
+      margin: 6px 0 10px;
+      letter-spacing: -0.02em;
+    }
+    .sub{
+      color:var(--muted);
+      font-size: 15px;
+      line-height: 1.55;
+      margin: 0 0 14px;
+    }
+    .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+    .chip{
+      padding:9px 12px;border-radius:999px;
+      border:1px solid var(--border);
+      background:#fff;
+      color:#111827;
+      font-weight:600;
+      font-size: 13px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+      margin-top: 12px;
+    }
+    .mini{
+      padding:14px;border-radius:16px;border:1px solid var(--border);
+      background:#fff;
+    }
+    .mini b{display:block;margin-bottom:4px}
+    .mini span{color:var(--muted);font-size:13px}
+    .order{
+      display:grid;
+      gap:12px;
+    }
+    label{font-size:13px;color:var(--muted);font-weight:700}
+    input, select, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      outline:none;
+      background:#fff;
+      font-size:14px;
+    }
+    input:focus, select:focus, textarea:focus{
+      border-color: var(--primary);
+      box-shadow: 0 0 0 6px var(--ring);
+    }
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .btn{
+      width:100%;
+      padding:13px 14px;
+      border-radius:16px;
+      border:1px solid transparent;
+      background: var(--primary);
+      color:#fff;
+      font-weight:800;
+      cursor:pointer;
+      box-shadow: 0 12px 22px rgba(37,99,235,.25);
+      font-size:15px;
+    }
+    .btn:hover{background:var(--primary2)}
+    .btn2{
+      width:100%;
+      padding:13px 14px;
+      border-radius:16px;
+      border:1px solid var(--border);
+      background:#fff;
+      color:var(--text);
+      font-weight:800;
+      cursor:pointer;
+      font-size:15px;
+    }
+    .btn2:hover{background:#f3f4f6}
+    .note{
+      font-size:12px;color:var(--muted);line-height:1.5;margin-top:-4px
+    }
+    .footer{
+      margin:18px 0 30px;
+      color:var(--muted);
+      font-size: 13px;
+      text-align:center;
+    }
+    .badge{
+      display:inline-flex;gap:8px;align-items:center;
+      padding:8px 10px;border-radius:999px;border:1px solid var(--border);
+      background:#fff;color:#111827;font-weight:700;font-size:13px;
+    }
+    .dot{width:10px;height:10px;border-radius:50%;background:#22c55e}
+    .divider{
+      height:1px;background:var(--border);margin:14px 0
+    }
+    @media (max-width: 920px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      .row{grid-template-columns:1fr}
+      .navlinks{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <div class="brand">
+        <div class="logo"></div>
+        <div>
+          <div style="font-size:14px;opacity:.8">Top Up Game</div>
+          <div style="font-size:16px">DannStoree</div>
+        </div>
+      </div>
+
+      <div class="navlinks">
+        <a href="#order">Order</a>
+        <a href="#harga">Info</a>
+        <a href="#cara">Cara</a>
+      </div>
+
+      <a class="cta" href="#order">Gas Top Up</a>
+    </div>
+
+    <section class="hero">
+      <div class="card">
+        <div class="badge"><span class="dot"></span> Online • Fast respon</div>
+        <h1 class="headline">Top Up Game Cepet, Aman, Anti Ribet 😭</h1>
+        <p class="sub">
+          Selamat datang di <b>DannStoree</b>. Tinggal pilih game, masukin ID, pilih nominal,
+          terus checkout — order langsung masuk ke WhatsApp admin.
+        </p>
+
+        <div class="chips">
+          <div class="chip">⚡ Proses Cepet</div>
+          <div class="chip">🔒 Aman</div>
+          <div class="chip">💬 Order via WhatsApp</div>
+          <div class="chip">💸 Harga bersahabat</div>
+        </div>
+
+        <div id="harga" class="grid">
+          <div class="mini">
+            <b>Mobile Legends</b>
+            <span>Diamonds • Weekly • Twilight</span>
+          </div>
+          <div class="mini">
+            <b>Free Fire</b>
+            <span>Diamonds • Membership</span>
+          </div>
+          <div class="mini">
+            <b>PUBG / CODM</b>
+            <span>UC • CP</span>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div id="cara" class="grid">
+          <div class="mini">
+            <b>1) Isi data</b>
+            <span>Pilih game + ID + nominal</span>
+          </div>
+          <div class="mini">
+            <b>2) Pilih bayar</b>
+            <span>DANA/OVO/GOPAY/QRIS</span>
+          </div>
+          <div class="mini">
+            <b>3) Checkout</b>
+            <span>Auto kirim format ke WA</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="order" class="card">
+        <h2 style="margin:0 0 6px;font-size:20px">Form Order</h2>
+        <p class="sub" style="margin:0 0 12px">
+          Isi bener ya bre, biar ga salah kirim 🗿
+        </p>
+
+        <div class="order">
+          <div>
+            <label>Pilih Game</label>
+            <select id="game">
+              <option value="Mobile Legends">Mobile Legends</option>
+              <option value="Free Fire">Free Fire</option>
+              <option value="PUBG Mobile">PUBG Mobile</option>
+              <option value="Call of Duty Mobile">Call of Duty Mobile</option>
+              <option value="Genshin Impact">Genshin Impact</option>
+              <option value="Valorant">Valorant</option>
+              <option value="Roblox">Roblox</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+
+          <div class="row">
+            <div>
+              <label>User ID</label>
+              <input id="uid" placeholder="Contoh: 123456789" />
+            </div>
+            <div>
+              <label>Server / Zone (opsional)</label>
+              <input id="server" placeholder="Contoh: 1234 / Asia / (kosongin juga boleh)" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label>Nominal</label>
+              <select id="nominal">
+                <option value="5.000">Rp 5.000</option>
+                <option value="10.000">Rp 10.000</option>
+                <option value="20.000">Rp 20.000</option>
+                <option value="50.000">Rp 50.000</option>
+                <option value="100.000">Rp 100.000</option>
+                <option value="Custom">Custom</option>
+              </select>
+            </div>
+            <div>
+              <label>Metode Pembayaran</label>
+              <select id="pay">
+                <option value="DANA">DANA</option>
+                <option value="OVO">OVO</option>
+                <option value="GOPAY">GOPAY</option>
+                <option value="QRIS">QRIS</option>
+                <option value="Transfer Bank">Transfer Bank</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="customWrap" style="display:none">
+            <label>Nominal Custom</label>
+            <input id="customNominal" placeholder="Contoh: 35.000 atau 140.000" />
+            <div class="note">isi angka aja ya bre, pake titik juga gapapa 😭</div>
+          </div>
+
+          <div>
+            <label>Catatan (opsional)</label>
+            <textarea id="note" rows="3" placeholder="Contoh: minta proses cepet / nick / dll"></textarea>
+          </div>
+
+          <button class="btn" onclick="checkout()">Checkout ke WhatsApp</button>
+          <button class="btn2" onclick="resetForm()">Reset</button>
+
+          <div class="note">
+            *Ini sistem order via WhatsApp ya bre. Pembayaran otomatis (Midtrans) bisa ditambah nanti.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      © <span id="year"></span> DannStoree • Top Up Game • dibuat biar lu tinggal jualan 😭🗿
+    </div>
+  </div>
+
+  <script>
+    const WA_NUMBER = "628984904311"; // nomor lu, format 62
+
+    const gameEl = document.getElementById("game");
+    const uidEl = document.getElementById("uid");
+    const serverEl = document.getElementById("server");
+    const nominalEl = document.getElementById("nominal");
+    const payEl = document.getElementById("pay");
+    const noteEl = document.getElementById("note");
+    const customWrap = document.getElementById("customWrap");
+    const customNominalEl = document.getElementById("customNominal");
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    nominalEl.addEventListener("change", () => {
+      if (nominalEl.value === "Custom") {
+        customWrap.style.display = "block";
+      } else {
+        customWrap.style.display = "none";
+        customNominalEl.value = "";
+      }
+    });
+
+    function sanitize(str){
+      return (str || "").toString().trim();
+    }
+
+    function checkout(){
+      const game = sanitize(gameEl.value);
+      const uid = sanitize(uidEl.value);
+      const server = sanitize(serverEl.value);
+      const pay = sanitize(payEl.value);
+      let nominal = sanitize(nominalEl.value);
+      const note = sanitize(noteEl.value);
+
+      if (!uid){
+        alert("User ID wajib diisi bre 😭");
+        uidEl.focus();
+        return;
+      }
+
+      if (nominal === "Custom"){
+        nominal = sanitize(customNominalEl.value);
+        if (!nominal){
+          alert("Nominal customnya isi dulu anj 😭");
+          customNominalEl.focus();
+          return;
+        }
+      } else {
+        nominal = "Rp " + nominal;
+      }
+
+      const serverLine = server ? server : "-";
+      const noteLine = note ? note : "-";
+
+      const msg =
+`Halo DannStoree 👋
+Mau top up nih 😭
+
+🎮 Game: ${game}
+🆔 User ID: ${uid}
+🛰️ Server/Zone: ${serverLine}
+💰 Nominal: ${nominal}
+💳 Pembayaran: ${pay}
+📝 Catatan: ${noteLine}
+
+Tolong diproses ya 🗿`;
+
+      const url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+      window.open(url, "_blank");
+    }
+
+    function resetForm(){
+      gameEl.value = "Mobile Legends";
+      uidEl.value = "";
+      serverEl.value = "";
+      nominalEl.value = "5.000";
+      payEl.value = "DANA";
+      noteEl.value = "";
+      customNominalEl.value = "";
+      customWrap.style.display = "none";
+    }
+  </script>
+</body>
+</html>
